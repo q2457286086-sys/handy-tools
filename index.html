@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手边工具 — 免费本地在线小工具箱</title>
+  <meta name="description" content="免费、无广告、纯浏览器本地运行的日常小工具：图片压缩、二维码生成、随机密码生成、字数统计。所有处理均在本机完成，不上传服务器。" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="./js/app.js" defer></script>
+  <script src="./js/compress.js" defer></script>
+  <script src="./js/qrcode.js" defer></script>
+  <script src="./js/password.js" defer></script>
+  <script src="./js/wordcount.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-route="home" aria-label="返回手边工具首页">
+        <span class="brand-mark" aria-hidden="true">手</span>
+        <span class="brand-text">手边工具</span>
+      </a>
+      <nav class="main-nav" aria-label="工具导航">
+        <a href="#home" class="nav-link" data-route="home">首页</a>
+        <a href="#compress" class="nav-link" data-route="compress">图片压缩</a>
+        <a href="#qrcode" class="nav-link" data-route="qrcode">二维码生成</a>
+        <a href="#password" class="nav-link" data-route="password">随机密码</a>
+        <a href="#wordcount" class="nav-link" data-route="wordcount">字数统计</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+      <!-- 首页 -->
+      <section id="view-home" class="view-section" data-view="home">
+        <div class="hero">
+          <p class="hero-kicker">本地运行 · 无需注册 · 不上传文件</p>
+          <h1 class="hero-title">拿起来就能用的日常小工具</h1>
+          <p class="hero-desc">
+            图片、链接和文本全部在你的浏览器里直接处理，不会发往任何服务器。没有弹窗，没有付费墙，后续会继续补充常用工具。
+          </p>
+        </div>
+
+        <div class="tool-grid">
+          <a href="#compress" class="tool-card" data-route="compress">
+            <div class="tool-card-top">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <path d="M21 15l-5-5L5 21"></path>
+                </svg>
+              </span>
+              <span class="tool-tag">本地画布</span>
+            </div>
+            <h2 class="tool-card-title">图片压缩</h2>
+            <p class="tool-card-desc">上传 JPG、PNG 或 WebP 图片，自由调节压缩质量与尺寸，实时对比前后体积并下载。</p>
+            <span class="tool-card-action">打开工具 →</span>
+          </a>
+
+          <a href="#qrcode" class="tool-card" data-route="qrcode">
+            <div class="tool-card-top">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                  <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h1M20 14h1"></path>
+                </svg>
+              </span>
+              <span class="tool-tag">导出 PNG</span>
+            </div>
+            <h2 class="tool-card-title">二维码生成</h2>
+            <p class="tool-card-desc">输入网址、微信号或中文说明，即时生成高清二维码，支持容错级别与尺寸设置并下载 PNG。</p>
+            <span class="tool-card-action">打开工具 →</span>
+          </a>
+
+          <a href="#password" class="tool-card" data-route="password">
+            <div class="tool-card-top">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <span class="tool-tag">安全随机</span>
+            </div>
+            <h2 class="tool-card-title">随机密码生成</h2>
+            <p class="tool-card-desc">基于浏览器加密随机源生成高强度密码，按需勾选字符种类，一键复制，不留存任何记录。</p>
+            <span class="tool-card-action">打开工具 →</span>
+          </a>
+
+          <a href="#wordcount" class="tool-card" data-route="wordcount">
+            <div class="tool-card-top">
+              <span class="tool-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 6h16M4 12h16M4 18h10"></path>
+                </svg>
+              </span>
+              <span class="tool-tag">实时统计</span>
+            </div>
+            <h2 class="tool-card-title">字数统计</h2>
+            <p class="tool-card-desc">粘贴文章、脚本或笔记，即时统计总字符、中文字数、英文单词、行数、段落数与阅读时长。</p>
+            <span class="tool-card-action">打开工具 →</span>
+          </a>
+        </div>
+
+        <div class="privacy-note">
+          <strong>隐私说明：</strong>本站为纯静态页面，不包含账号系统与数据上报。你上传的图片、输入的文字和生成的密码都只停留在当前标签页内存中，关闭页面即清除。
+        </div>
+      </section>
+
+      <!-- 工具 1：图片压缩 -->
+      <section id="view-compress" class="view-section" data-view="compress" hidden>
+        <div class="page-head">
+          <div>
+            <h1>图片压缩</h1>
+            <p class="page-subtitle">在浏览器本地重绘压缩，不上传原图。适合发邮件、传文档或网页配图。</p>
+          </div>
+          <a href="#home" class="back-link" data-route="home">← 返回全部工具</a>
+        </div>
+
+        <div class="panel">
+          <label id="compress-dropzone" class="dropzone" for="compress-input">
+            <input id="compress-input" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" />
+            <span class="dropzone-title">点击选择图片，或将图片拖到这里</span>
+            <span class="dropzone-hint">支持 JPG、PNG、WebP 格式，仅在本机处理</span>
+          </label>
+
+          <div class="controls-grid" id="compress-controls">
+            <div class="control-item">
+              <div class="control-label-row">
+                <label for="compress-quality">压缩质量</label>
+                <span class="mono-value" id="compress-quality-val">75%</span>
+              </div>
+              <input id="compress-quality" type="range" min="10" max="100" step="1" value="75" />
+              <span class="control-tip">数值越低体积越小，一般 70%–85% 兼顾清晰度与大小。</span>
+            </div>
+
+            <div class="control-item">
+              <label for="compress-format">输出格式</label>
+              <select id="compress-format" class="select-input">
+                <option value="image/jpeg" selected>JPG（照片压缩率高）</option>
+                <option value="image/webp">WebP（体积通常更小）</option>
+                <option value="image/png">PNG（无损透明，质量滑块不生效）</option>
+              </select>
+            </div>
+
+            <div class="control-item">
+              <label for="compress-maxwidth">最大宽度限制</label>
+              <select id="compress-maxwidth" class="select-input">
+                <option value="0" selected>保持原图尺寸</option>
+                <option value="1920">不超过 1920 px</option>
+                <option value="1280">不超过 1280 px</option>
+                <option value="800">不超过 800 px</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="compress-empty" class="empty-state">
+            选择一张图片后，这里会显示压缩前后的体积对比与预览图。
+          </div>
+
+          <div id="compress-result" class="compress-result" hidden>
+            <div class="stat-strip">
+              <div class="stat-box">
+                <span class="stat-label">原始大小</span>
+                <strong class="stat-value mono-value" id="compress-orig-size">—</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">压缩后大小</span>
+                <strong class="stat-value mono-value" id="compress-new-size">—</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">体积变化</span>
+                <strong class="stat-value mono-value" id="compress-ratio">—</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">输出尺寸</span>
+                <strong class="stat-value mono-value" id="compress-dims">—</strong>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="compress-download" class="btn btn-primary">下载压缩后的图片</button>
+              <button type="button" id="compress-reset" class="btn btn-secondary">清空并重选</button>
+            </div>
+
+            <div class="preview-compare">
+              <figure class="preview-card">
+                <figcaption>原图预览 <span id="compress-orig-name" class="muted"></span></figcaption>
+                <div class="preview-frame">
+                  <img id="compress-orig-img" alt="原图预览" />
+                </div>
+              </figure>
+              <figure class="preview-card">
+                <figcaption>压缩后预览</figcaption>
+                <div class="preview-frame">
+                  <img id="compress-new-img" alt="压缩后预览" />
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 工具 2：二维码生成 -->
+      <section id="view-qrcode" class="view-section" data-view="qrcode" hidden>
+        <div class="page-head">
+          <div>
+            <h1>二维码生成</h1>
+            <p class="page-subtitle">输入链接或文本即可生成可扫码的高清二维码，支持直接下载 PNG 图片。</p>
+          </div>
+          <a href="#home" class="back-link" data-route="home">← 返回全部工具</a>
+        </div>
+
+        <div class="panel split-layout">
+          <div class="split-left">
+            <div class="control-item">
+              <label for="qr-text">文字或链接内容</label>
+              <textarea id="qr-text" class="text-input" rows="5" placeholder="例如：https://example.com 或一段中文联系方式"></textarea>
+              <span class="control-tip">支持网址、中文文本、Wi-Fi 信息或邮箱地址。</span>
+            </div>
+
+            <div class="controls-inline">
+              <div class="control-item">
+                <label for="qr-size">导出尺寸</label>
+                <select id="qr-size" class="select-input">
+                  <option value="256">256 × 256 px</option>
+                  <option value="384" selected>384 × 384 px</option>
+                  <option value="512">512 × 512 px</option>
+                </select>
+              </div>
+              <div class="control-item">
+                <label for="qr-ecc">容错级别</label>
+                <select id="qr-ecc" class="select-input">
+                  <option value="L">L（约 7%，码点最疏）</option>
+                  <option value="M" selected>M（约 15%，推荐）</option>
+                  <option value="Q">Q（约 25%，适合打印）</option>
+                  <option value="H">H（约 30%，容错最高）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="qr-generate" class="btn btn-primary">生成二维码</button>
+              <button type="button" id="qr-clear" class="btn btn-secondary">清空内容</button>
+            </div>
+          </div>
+
+          <div class="split-right qr-stage">
+            <div id="qr-canvas-wrap" class="qr-canvas-wrap">
+              <canvas id="qr-canvas" width="384" height="384" aria-label="生成的二维码"></canvas>
+              <p id="qr-placeholder" class="qr-placeholder">在左侧输入内容后，点击「生成二维码」</p>
+            </div>
+            <p id="qr-status" class="control-tip" aria-live="polite"></p>
+            <button type="button" id="qr-download" class="btn btn-primary" disabled>下载 PNG 图片</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 工具 3：随机密码生成 -->
+      <section id="view-password" class="view-section" data-view="password" hidden>
+        <div class="page-head">
+          <div>
+            <h1>随机密码生成</h1>
+            <p class="page-subtitle">使用浏览器内置加密随机源（Web Crypto API）本地生成，不联网、不记录。</p>
+          </div>
+          <a href="#home" class="back-link" data-route="home">← 返回全部工具</a>
+        </div>
+
+        <div class="panel">
+          <div class="password-output-box">
+            <input id="pw-output" type="text" class="password-display mono-value" readonly aria-label="生成的随机密码" />
+            <div class="password-actions">
+              <button type="button" id="pw-copy" class="btn btn-primary">复制密码</button>
+              <button type="button" id="pw-generate" class="btn btn-secondary">重新生成</button>
+            </div>
+          </div>
+
+          <div class="strength-row">
+            <span class="strength-label">估算强度：<strong id="pw-strength-text">—</strong></span>
+            <div class="strength-bar" aria-hidden="true">
+              <span id="pw-strength-fill" class="strength-fill"></span>
+            </div>
+          </div>
+
+          <div class="controls-grid pw-options-grid">
+            <div class="control-item control-full">
+              <div class="control-label-row">
+                <label for="pw-length">密码长度</label>
+                <span class="mono-value" id="pw-length-val">16 位</span>
+              </div>
+              <input id="pw-length" type="range" min="6" max="64" step="1" value="16" />
+            </div>
+
+            <label class="checkbox-card">
+              <input type="checkbox" id="pw-upper" checked />
+              <span><strong>大写字母</strong> <small class="mono-value">A–Z</small></span>
+            </label>
+
+            <label class="checkbox-card">
+              <input type="checkbox" id="pw-lower" checked />
+              <span><strong>小写字母</strong> <small class="mono-value">a–z</small></span>
+            </label>
+
+            <label class="checkbox-card">
+              <input type="checkbox" id="pw-number" checked />
+              <span><strong>数字</strong> <small class="mono-value">0–9</small></span>
+            </label>
+
+            <label class="checkbox-card">
+              <input type="checkbox" id="pw-symbol" checked />
+              <span><strong>特殊符号</strong> <small class="mono-value">!@#$%&*</small></span>
+            </label>
+
+            <label class="checkbox-card control-full">
+              <input type="checkbox" id="pw-ambiguous" />
+              <span><strong>排除易混淆字符</strong> <small class="mono-value">排除 0、O、o、1、l、I</small></span>
+            </label>
+          </div>
+
+          <p id="pw-warning" class="inline-warning" hidden></p>
+
+          <div class="pw-history" id="pw-history-wrap" hidden>
+            <div class="pw-history-head">
+              <span>本次页面最近生成（刷新即清空，点击可复制）</span>
+              <button type="button" id="pw-history-clear" class="text-btn">清空列表</button>
+            </div>
+            <ul id="pw-history-list" class="pw-history-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 工具 4：字数统计 -->
+      <section id="view-wordcount" class="view-section" data-view="wordcount" hidden>
+        <div class="page-head">
+          <div>
+            <h1>字数统计</h1>
+            <p class="page-subtitle">粘贴文章、演讲稿或代码注释，实时查看字符数、中文字数、行数与段落数。</p>
+          </div>
+          <a href="#home" class="back-link" data-route="home">← 返回全部工具</a>
+        </div>
+
+        <div class="panel">
+          <div class="stat-strip stat-strip-6">
+            <div class="stat-box">
+              <span class="stat-label">总字符（含空格）</span>
+              <strong class="stat-value mono-value" id="wc-chars-total">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">不含空白字符</span>
+              <strong class="stat-value mono-value" id="wc-chars-nospace">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">中文汉字</span>
+              <strong class="stat-value mono-value" id="wc-chinese">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">英文单词</span>
+              <strong class="stat-value mono-value" id="wc-english">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">行数</span>
+              <strong class="stat-value mono-value" id="wc-lines">0</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">段落数</span>
+              <strong class="stat-value mono-value" id="wc-paragraphs">0</strong>
+            </div>
+          </div>
+
+          <div class="control-item">
+            <div class="control-label-row">
+              <label for="wc-input">输入或粘贴文本</label>
+              <span class="muted" id="wc-reading-time">预计阅读时间：0 分钟</span>
+            </div>
+            <textarea id="wc-input" class="text-input wc-textarea" rows="10" placeholder="在这里输入或粘贴需要统计的文本……"></textarea>
+          </div>
+
+          <div class="action-row">
+            <button type="button" id="wc-copy" class="btn btn-primary">复制文本</button>
+            <button type="button" id="wc-sample" class="btn btn-secondary">填入示例文本</button>
+            <button type="button" id="wc-clear" class="btn btn-secondary">清空文本</button>
+          </div>
+
+          <p class="control-tip">
+            统计口径说明：行数按换行符切分（空文本记为 0 行）；段落数按非空文本块统计（连续空行分隔的多个非空行视为不同段落，单行非空也计为 1 段）。
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>手边工具 · 免费静态小工具站</span>
+      <span>所有工具均在浏览器本地运行，不向服务器上传数据</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
